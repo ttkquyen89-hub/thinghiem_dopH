@@ -68,8 +68,8 @@
             meter: { id: 'meter', name: 'Máy đo pH điện tử', icon: '📟' }
         };
 
+        // Đã bỏ giá trị 0, thang đo bắt đầu từ 1
         const phScale = [
-            { val: 0, color: 'bg-red-700' },
             { val: 1, color: 'bg-red-600' },
             { val: 2, color: 'bg-red-500' },
             { val: 3, color: 'bg-orange-500' },
@@ -266,7 +266,7 @@
                             {showResult && selectedChemical && (
                                 <div 
                                     className="absolute top-0 bottom-0 w-[2px] bg-slate-800 shadow-[0_0_3px_white] transition-all duration-1000 ease-out z-10"
-                                    style={{ left: `${((chemicals[selectedChemical].ph + 0.5) / 15) * 100}%`, transform: 'translateX(-50%)' }}
+                                    style={{ left: `${((chemicals[selectedChemical].ph - 0.5) / 14) * 100}%`, transform: 'translateX(-50%)' }}
                                 >
                                     <div className="absolute -top-[5px] left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-slate-800"></div>
                                     <div className="absolute -bottom-[5px] left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[4px] border-r-[4px] border-b-[5px] border-l-transparent border-r-transparent border-b-slate-800"></div>
